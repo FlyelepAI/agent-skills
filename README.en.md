@@ -265,6 +265,7 @@ Click "+" at the bottom left of the chat box → "Skills" → "Add skill from lo
 ### Tips
 
 - **Send local files directly**: the agent uploads them automatically (URLs stay valid for 24 hours), then calls the right skill
+- **Save results promptly**: generated image and video links are valid for 24 hours, so download or store them in time
 - **Clear inputs, better results**: for scene swap, product swap and recolor, provide a sharp source image plus a clear text description
 - **Check balance before big batches**: ask the agent to check remaining compute and concurrency limits first
 - **Chain steps in one go**: describe multi-step needs (cutout → scene swap → upscale) and the agent runs them in order

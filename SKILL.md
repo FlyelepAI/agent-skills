@@ -45,6 +45,7 @@ description: >-
 - **图片类异步任务**用 `POST /prod-api/poster-design/api/v1/poster/queryTaskResult` 查结果，返回 `data.status`（1 进行中 / 2 全部成功 / 3 全部失败 / 4 部分成功）和 `data.taskList[]`（`taskStatus` 0 待生成 / 1 生成中 / 2 成功 / 3 失败，`executeResult` 为结果地址或失败原因）；建议每 3~5 秒查询一次，`status` 不为 1 即停止
 - **视频类异步任务**（`generate-video`、`gen-hot-video`）用 `POST /prod-api/poster-design/api/v1/poster/videoGen/queryResult`，返回格式同上（同样带 `data.status`）
 - **AI 工具同步接口**的响应在 `code` / `msg` / `data` 之外新增了 `result`：`result.fileUrlList` 是结果地址数组，`result.taskId` 是主任务 ID。**新接入优先读 `result.fileUrlList`**，`data` 只为兼容老调用方保留
+- **结果链接 24 小时内有效**：接口返回的图片、视频地址是临时链接，拿到后请及时下载或转存到自己的存储；过期后可再次查询任务结果获取新链接
 
 ### 查询账户剩余算力
 
