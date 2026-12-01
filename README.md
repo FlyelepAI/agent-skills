@@ -186,6 +186,7 @@ Agent 会自动：上传本地图片 → 调用 `generate-poster` → 轮询结�
 | **视频** | 商品主图视频、种草视频、品牌宣传 | `generate-video` |
 | | 参考爆款视频复刻（创意复刻 / 1:1 复刻） | `gen-hot-video` |
 | **辅助** | 文案帮写、优化提示词 | `ai-writing-assist` |
+| | 从参考图片或视频反推提示词 | `reverse-prompt` |
 ---
 
 ## 💡 典型用法
@@ -295,6 +296,7 @@ Agent 会自动：上传本地图片 → 调用 `generate-poster` → 轮询结�
 | [gen-hot-image](skills/gen-hot-image/SKILL.md) | 爆款图片复刻，基于爆款风格生成产品复刻图 |
 | [gen-hot-video](skills/gen-hot-video/SKILL.md) | 爆款视频复刻，支持创意复刻与 1:1 复刻 |
 | [generate-video](skills/generate-video/SKILL.md) | 电商视频生成，根据提示词和参考素材生成产品视频 |
+| [reverse-prompt](skills/reverse-prompt/SKILL.md) | 反推提示词，从参考图片或视频反推生成提示词，可换成自己的产品 |
 各技能的能力概述与接口入口汇总见 [SKILL.md](SKILL.md)，完整参数说明见对应目录下的 `SKILL.md`。
 
 ---

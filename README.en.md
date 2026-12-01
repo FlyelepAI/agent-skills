@@ -186,6 +186,7 @@ The agent will upload the local file → call `generate-poster` → poll for the
 | **Video** | Product main video, seeding video, brand promo | `generate-video` |
 | | Replicate a viral video (creative / 1:1) | `gen-hot-video` |
 | **Helpers** | Copywriting and prompt polishing | `ai-writing-assist` |
+| | Reverse-engineer prompts from reference images or videos | `reverse-prompt` |
 ---
 
 ## 💡 Typical Usage
@@ -297,6 +298,7 @@ Click "+" at the bottom left of the chat box → "Skills" → "Add skill from lo
 | [gen-hot-image](skills/gen-hot-image/SKILL.md) | Replicate a viral image's style for your product |
 | [gen-hot-video](skills/gen-hot-video/SKILL.md) | Replicate a viral video, creative or 1:1 |
 | [generate-video](skills/generate-video/SKILL.md) | Generate e-commerce videos from prompts and reference assets |
+| [reverse-prompt](skills/reverse-prompt/SKILL.md) | Reverse-engineer a generation prompt from reference images or videos, optionally swapping in your product |
 See [SKILL.md](SKILL.md) for an overview of every skill and its endpoints, and each skill's own `SKILL.md` for full parameters. Skill files are written in Chinese; agents read them fine in any language.
 
 ---

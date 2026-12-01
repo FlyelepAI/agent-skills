@@ -28,6 +28,7 @@ description: >-
 | [gen-hot-image](skills/gen-hot-image/SKILL.md) | 爆款图片复刻，基于爆款风格生成产品复刻图 |
 | [gen-hot-video](skills/gen-hot-video/SKILL.md) | 爆款视频复刻，支持创意复刻与 1:1 复刻 |
 | [generate-video](skills/generate-video/SKILL.md) | 电商视频生成，根据提示词和参考素材生成产品视频 |
+| [reverse-prompt](skills/reverse-prompt/SKILL.md) | 反推提示词，从参考图片或视频反推生成提示词，可换成自己的产品 |
 | [file-upload](skills/file-upload/SKILL.md) | 上传本地图片、视频、音频，返回 24 小时内可访问的直链 |
 
 ## 环境要求
@@ -42,7 +43,7 @@ description: >-
 ## 通用约定
 
 - **任务 ID 一律按字符串处理**：19 位长整数，转成数字会丢精度
-- **图片类异步任务**用 `POST /prod-api/poster-design/api/v1/poster/queryTaskResult` 查结果，返回 `data.status`（1 进行中 / 2 全部成功 / 3 全部失败 / 4 部分成功）和 `data.taskList[]`（`taskStatus` 0 待生成 / 1 生成中 / 2 成功 / 3 失败，`executeResult` 为结果地址或失败原因）；建议每 3~5 秒查询一次，`status` 不为 1 即停止
+- **图片类异步任务**（含 `reverse-prompt`，其 `executeResult` 为反推全文）用 `POST /prod-api/poster-design/api/v1/poster/queryTaskResult` 查结果，返回 `data.status`（1 进行中 / 2 全部成功 / 3 全部失败 / 4 部分成功）和 `data.taskList[]`（`taskStatus` 0 待生成 / 1 生成中 / 2 成功 / 3 失败，`executeResult` 为结果地址或失败原因）；建议每 3~5 秒查询一次，`status` 不为 1 即停止
 - **视频类异步任务**（`generate-video`、`gen-hot-video`）用 `POST /prod-api/poster-design/api/v1/poster/videoGen/queryResult`，返回格式同上（同样带 `data.status`）
 - **AI 工具同步接口**的响应在 `code` / `msg` / `data` 之外新增了 `result`：`result.fileUrlList` 是结果地址数组，`result.taskId` 是主任务 ID。**新接入优先读 `result.fileUrlList`**，`data` 只为兼容老调用方保留
 - **结果链接 24 小时内有效**：接口返回的图片、视频地址是临时链接，拿到后请及时下载或转存到自己的存储；过期后可再次查询任务结果获取新链接
@@ -299,6 +300,17 @@ AI 帮写，根据描述（可附带参考图，最多 6 张）生成若干条�
 视频业务标签：`主图视频`、`种草视频`、`品牌宣传`。
 
 详细参数说明、素材规则和轮询策略请查看 [skills/generate-video/SKILL.md](skills/generate-video/SKILL.md)。
+
+### reverse-prompt
+
+反推提示词，从 1~3 个参考图片或视频反推出可直接用于 AI 生图、生视频的提示词，结果按 `【标题】` 分段。传产品图（最多 6 张）时把结果里的主体/产品换成用户的产品，改写处用 `⟦` `⟧` 包住。素材可传公网链接，服务端先转存再反推；分享链接先用 `/aiTool/parseShortVideo` 转成视频地址。异步接口，成功按次扣 2 算力，失败不扣。
+
+接口入口：
+
+- `POST /prod-api/poster-design/api/v1/aiTool/reversePrompt`
+- `POST /prod-api/poster-design/api/v1/poster/queryTaskResult`
+
+详细参数和结果格式请查看 [skills/reverse-prompt/SKILL.md](skills/reverse-prompt/SKILL.md)。
 
 ### file-upload
 
