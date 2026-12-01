@@ -168,6 +168,93 @@
 
 Agent 会自动：上传本地图片 → 调用 `generate-poster` → 轮询结果 → 把图片链接发给你。
 
+> 不想装技能、不想管密钥？用下面的 [MCP 接入](#mcp-接入)，登录授权即可使用。
+
+---
+
+## MCP 接入
+
+支持 MCP 的客户端（Claude、Cursor、Cherry Studio、Trae、VS Code、Claude Code 等）都能直接接入，**不需要密钥**：添加地址后在浏览器里登录 Flyelep 点「同意授权」即可。
+
+| 项 | 值 |
+|---|---|
+| 地址 | `https://www.flyelep.cn/mcp` |
+| 传输方式 | Streamable HTTP（不支持旧版 SSE） |
+| 认证 | OAuth 2.0（客户端自动完成注册和授权，无需填写 Client ID） |
+| 计费 | 与开放平台 API 同价，从授权账号的可用算力里扣 |
+
+### 授权流程
+
+1. 在客户端添加上面的地址，客户端会自动打开浏览器授权页；
+2. 未登录先登录 Flyelep，确认应用名称和回跳地址后点「同意授权」；
+3. 首次授权会自动开通开放平台，并创建一把名为「插件授权」的密钥用于计费；
+4. 回到客户端即可对话调用。要取消授权，在 [开放平台控制台](https://www.flyelep.cn/controlboard)「API Key」里禁用或删除「插件授权」密钥。
+
+### 各客户端配置
+
+**Claude（网页版 / Desktop）**：设置 →「Connectors（连接器）」→「Add custom connector」，名称填 `Flyelep`，地址填 `https://www.flyelep.cn/mcp` →「Connect」。
+
+**Cursor**：编辑 `~/.cursor/mcp.json`（项目级用 `.cursor/mcp.json`），保存后在「Settings → MCP」里点 Flyelep 旁的「Connect / Needs login」：
+
+```json
+{
+  "mcpServers": {
+    "flyelep": { "url": "https://www.flyelep.cn/mcp" }
+  }
+}
+```
+
+**Cherry Studio**：设置 →「MCP 服务器」→「添加服务器」，类型选「可流式传输的 HTTP（streamableHttp）」，URL 填 `https://www.flyelep.cn/mcp`，保存后按提示在浏览器授权。
+
+**Trae**：「AI 功能管理 → MCP」→「添加 → 手动添加」，粘贴：
+
+```json
+{
+  "mcpServers": {
+    "flyelep": { "url": "https://www.flyelep.cn/mcp" }
+  }
+}
+```
+
+**VS Code（Copilot）**：在 `.vscode/mcp.json` 写入后点「Start」，按提示授权：
+
+```json
+{
+  "servers": {
+    "flyelep": { "type": "http", "url": "https://www.flyelep.cn/mcp" }
+  }
+}
+```
+
+**Claude Code**：
+
+```bash
+claude mcp add --transport http flyelep https://www.flyelep.cn/mcp
+```
+
+添加后在 Claude Code 里输入 `/mcp`，选 flyelep →「Authenticate」。
+
+### 工具清单
+
+| 类别 | 工具 |
+|---|---|
+| 出图 | `generate_poster` 电商图、`free_creation` 自由创作、`gen_hot_image` 爆款图片复刻、`main_image_tagging` 主图打标 |
+| 改图 | `image_matting` 抠图、`scene_replace` 场景替换、`product_replace` 商品替换、`product_color_change` 商品换色、`partial_redrawing` 局部重绘、`intelligent_extension` 智能扩图、`image_enlarge` 放大、`image_clarity_enhance` 超清、`long_image_fusion` 多图融合、`image_layer_decompose` 图层分离、`image_translate` 图片翻译、`recognize_image_text` 文字识别、`text_edit` 改图上文字 |
+| 视频 | `generate_video` 电商视频、`gen_hot_video` 爆款视频复刻、`parse_short_video` 短视频链接识别 |
+| 辅助 | `ai_writing_assist` AI 帮写、`reverse_prompt` 反推提示词、`query_task_result` 查询任务结果、`query_points` 查询算力 |
+
+异步工具（出图、视频、反推）先返回任务 ID，客户端会自动用 `query_task_result` 查结果；其余工具直接返回结果。
+
+### 常见问题
+
+- **客户端提示连接失败 / 405**：确认客户端用的是 Streamable HTTP，地址末尾是 `/mcp`，不要加 `/sse`。
+- **授权页提示“该应用未经认证”**：应用名由客户端自己填写，Flyelep 只能确认回跳地址。确认是你本人刚刚发起的连接再点同意。
+- **授权过期**：访问令牌 2 小时、刷新令牌 30 天，客户端会自动续期；30 天没用过需要重新连接授权。
+- **提示密钥无效 / 授权失效**：控制台里「插件授权」密钥被禁用或删除了，在客户端重新连接即可。
+- **算力不足**：在 [Flyelep 官网](https://www.flyelep.cn) 充值或开通会员，MCP 与站内、API 共用同一份可用算力。
+- **超清、分层等工具很慢**：同步工具最长要等十几分钟，客户端的工具超时请设到 15 分钟以上。
+- **结果链接打不开**：生成的图片、视频链接 24 小时内有效，请及时下载。
+
 ---
 
 ## 🎯 能做什么

@@ -168,6 +168,93 @@ Here is my Bluetooth earbuds product photo (local file). Make an Amazon US main 
 
 The agent will upload the local file → call `generate-poster` → poll for the result → send you the image links.
 
+> No skills to install and no key to manage? Use [MCP](#mcp) below — just sign in and approve.
+
+---
+
+## MCP
+
+Any MCP client (Claude, Cursor, Cherry Studio, Trae, VS Code, Claude Code, etc.) can connect directly, **no secret key needed**: add the URL, sign in to Flyelep in the browser and click "Approve".
+
+| Item | Value |
+|---|---|
+| URL | `https://www.flyelep.cn/mcp` |
+| Transport | Streamable HTTP (legacy SSE not supported) |
+| Auth | OAuth 2.0 (the client registers and authorizes automatically, no Client ID needed) |
+| Billing | Same price as the Open Platform API, charged to the approving account's credits |
+
+### How authorization works
+
+1. Add the URL in your client. It opens the authorization page in your browser.
+2. Sign in to Flyelep if needed, check the app name and return address, then click "Approve".
+3. The first approval enables the Open Platform and creates an API key named "插件授权" (plugin authorization) for billing.
+4. Go back to the client and start chatting. To revoke, disable or delete that key under "API Key" in the [Open Platform console](https://www.flyelep.cn/controlboard).
+
+### Client setup
+
+**Claude (web / Desktop)**: Settings → "Connectors" → "Add custom connector". Name `Flyelep`, URL `https://www.flyelep.cn/mcp` → "Connect".
+
+**Cursor**: edit `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project), then click "Connect / Needs login" next to Flyelep in "Settings → MCP":
+
+```json
+{
+  "mcpServers": {
+    "flyelep": { "url": "https://www.flyelep.cn/mcp" }
+  }
+}
+```
+
+**Cherry Studio**: Settings → "MCP Servers" → "Add Server". Type "Streamable HTTP (streamableHttp)", URL `https://www.flyelep.cn/mcp`. Save and approve in the browser.
+
+**Trae**: "AI Management → MCP" → "Add → Add Manually", paste:
+
+```json
+{
+  "mcpServers": {
+    "flyelep": { "url": "https://www.flyelep.cn/mcp" }
+  }
+}
+```
+
+**VS Code (Copilot)**: add to `.vscode/mcp.json`, click "Start" and approve:
+
+```json
+{
+  "servers": {
+    "flyelep": { "type": "http", "url": "https://www.flyelep.cn/mcp" }
+  }
+}
+```
+
+**Claude Code**:
+
+```bash
+claude mcp add --transport http flyelep https://www.flyelep.cn/mcp
+```
+
+Then run `/mcp` in Claude Code, pick flyelep → "Authenticate".
+
+### Tools
+
+| Category | Tools |
+|---|---|
+| Images | `generate_poster`, `free_creation`, `gen_hot_image`, `main_image_tagging` |
+| Editing | `image_matting`, `scene_replace`, `product_replace`, `product_color_change`, `partial_redrawing`, `intelligent_extension`, `image_enlarge`, `image_clarity_enhance`, `long_image_fusion`, `image_layer_decompose`, `image_translate`, `recognize_image_text`, `text_edit` |
+| Video | `generate_video`, `gen_hot_video`, `parse_short_video` |
+| Utilities | `ai_writing_assist`, `reverse_prompt`, `query_task_result`, `query_points` |
+
+Async tools (images, video, reverse prompt) return a task ID first; the client polls `query_task_result` automatically. Other tools return results directly.
+
+### FAQ
+
+- **Connection failed / 405**: make sure the client uses Streamable HTTP and the URL ends with `/mcp` (no `/sse`).
+- **"This app is not verified"**: the app name is set by the client; Flyelep can only verify the return address. Approve only if you just started this connection.
+- **Session expired**: access tokens last 2 hours and refresh tokens 30 days; clients renew automatically. Reconnect after 30 days of inactivity.
+- **Invalid key / access revoked**: the "插件授权" key was disabled or deleted in the console. Reconnect in the client.
+- **Not enough credits**: top up or subscribe on [Flyelep](https://www.flyelep.cn). MCP, the website and the API share the same credits.
+- **Upscale or layer split is slow**: sync tools can take over ten minutes. Set the client's tool timeout to 15 minutes or more.
+- **Result link expired**: image and video links are valid for 24 hours. Download them in time.
+
 ---
 
 ## 🎯 What It Does
