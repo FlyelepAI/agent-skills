@@ -187,7 +187,7 @@ Any MCP client (Claude, Cursor, Cherry Studio, Trae, VS Code, Claude Code, etc.)
 
 1. Add the URL in your client. It opens the authorization page in your browser.
 2. Sign in to Flyelep if needed, check the app name and return address, then click "Approve".
-3. The first approval enables the Open Platform and creates an API key named "插件授权" (plugin authorization) for billing.
+3. The first approval enables the Open Platform and creates a plugin authorization API key for billing; it appears in your API key list.
 4. Go back to the client and start chatting. To revoke, disable or delete that key under "API Key" in the [Open Platform console](https://www.flyelep.cn/controlboard).
 
 ### Client setup
@@ -250,7 +250,7 @@ Async tools (images, video, reverse prompt) return a task ID first; the client p
 - **Connection failed / 405**: make sure the client uses Streamable HTTP and the URL ends with `/mcp` (no `/sse`).
 - **"This app is not verified"**: the app name is set by the client; Flyelep can only verify the return address. Approve only if you just started this connection.
 - **Session expired**: access tokens last 2 hours and refresh tokens 30 days; clients renew automatically. Reconnect after 30 days of inactivity.
-- **Invalid key / access revoked**: the "插件授权" key was disabled or deleted in the console. Reconnect in the client.
+- **Invalid key / access revoked**: the plugin authorization API key was disabled or deleted in the console. Reconnect in the client.
 - **Not enough credits**: top up or subscribe on [Flyelep](https://www.flyelep.cn). MCP, the website and the API share the same credits.
 - **Upscale or layer split is slow**: sync tools can take over ten minutes. Set the client's tool timeout to 15 minutes or more.
 - **Result link expired**: image and video links are valid for 24 hours. Download them in time.
