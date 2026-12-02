@@ -141,6 +141,7 @@ secretKey: 用户提供的API密钥
 - **不要手动设置 `Content-Type` 请求头**，让 HTTP 客户端自动生成带 boundary 的值
 - **文件名必须带正确后缀**，服务端靠后缀判断格式
 - 上传不消耗算力；成功响应取 `data.fullPath` 作为公网直链，**只保证 24 小时内可访问**
+- 网络慢（如在海外）或上传经常超时，可改用直传：先取凭证，再把文件直接传到对象存储，最后登记换取 `fullPath`，做法见 `file-upload` 技能「直传」一节
 
 ```bash
 # Windows/PowerShell

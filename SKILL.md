@@ -322,12 +322,15 @@ AI 帮写，根据描述（可附带参考图，最多 6 张）生成若干条�
 - 返回的直链不带签名，**只保证 24 小时内可访问**，应尽快用于后续生成任务
 - 图片在上传前自动执行内容审核，视频和音频不审核；进桶的是原始文件，不会被压缩降质
 - 上传不消耗算力，对象会重命名为 UUID，原文件名不进 URL，中文名可直接上传
+- 支持直传：取凭证后把文件直接传到阿里云 OSS（海外自动走传输加速）再登记，视频等大文件优先使用
 
 接口入口：
 
-- `POST /prod-api/poster-design/api/v1/file/upload`
+- 普通上传：`POST /prod-api/poster-design/api/v1/file/upload`
+- 直传取凭证：`POST /prod-api/poster-design/api/v1/file/uploadPolicy`
+- 直传登记：`POST /prod-api/poster-design/api/v1/file/uploadComplete`
 
-请求方式为 `multipart/form-data`，文件字段名为 `file`，单次只能上传一个文件。
+普通上传为 `multipart/form-data`，文件字段名为 `file`，单次只能上传一个文件。直传支持 `jpg`、`jpeg`、`png`、`gif`、`bmp`、`mp4`、`mov`、`webm`，其余格式走普通上传。
 
 支持格式：
 

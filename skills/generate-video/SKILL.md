@@ -259,8 +259,8 @@ secretKey: 用户提供的API密钥
   "code": 200,
   "msg": null,
   "data": {
-    "relativePath": "cos_ai_agent_h_24/2026-11-05/3f2a9c1b7d84e6f5a012.mp4",
-    "fullPath": "https://agent-1404002717.cos.ap-guangzhou.myqcloud.com/cos_ai_agent_h_24/2026-11-05/3f2a9c1b7d84e6f5a012.mp4",
+    "relativePath": "oss_ai_agent_h_24/2026-11-05/3f2a9c1b7d84e6f5a012.mp4",
+    "fullPath": "https://oss-agent-7346.flyelep.cn/oss_ai_agent_h_24/2026-11-05/3f2a9c1b7d84e6f5a012.mp4",
     "serviceProvider": null
   }
 }
@@ -275,6 +275,16 @@ curl.exe -X POST "https://www.flyelep.cn/prod-api/poster-design/api/v1/file/uplo
 # macOS/Linux
 curl -X POST "https://www.flyelep.cn/prod-api/poster-design/api/v1/file/upload" -H "secretKey: 你的密钥" --max-time 300 -F "file=@./reference.mp4"
 ```
+
+**视频优先直传**（文件不经过服务端，更快，海外自动走加速；支持 `mp4`、`mov`、`webm` 和 `jpg`、`jpeg`、`png`、`gif`、`bmp`，其余格式用上面的普通上传）。已安装 `file-upload` 技能时以它的「直传」一节为准：
+1. `POST https://www.flyelep.cn/prod-api/poster-design/api/v1/file/uploadPolicy`，请求头 `secretKey`，JSON `{"fileName":"upload.mp4","contentType":"video/mp4","fileSize":文件字节数}`（`mov` 用 `video/quicktime`，`webm` 用 `video/webm`）。`data.enabled=false` 时改走普通上传；否则取 `host`、`objectKey`、`policy`、`accessKeyId`、`signature`，凭证 10 分钟内有效
+2. 向 `host` 提交表单，不带 `secretKey`，`file` 放最后；HTTP 204 为成功，失败改走普通上传：
+
+```bash
+curl.exe -s -o NUL -w "%{http_code}" --max-time 300 --form-string "key=第1步的objectKey" --form-string "policy=第1步的policy" --form-string "OSSAccessKeyId=第1步的accessKeyId" --form-string "Signature=第1步的signature" --form-string "Content-Type=video/mp4" -F "file=@C:/path/to/reference.mp4" "第1步的host"
+```
+
+3. `POST https://www.flyelep.cn/prod-api/poster-design/api/v1/file/uploadComplete`，请求头 `secretKey`，JSON `{"objectKey":"第1步的objectKey"}`，响应与普通上传相同，取 `data.fullPath`。同一个 `objectKey` 只能登记一次，再次登记会报 `上传文件不存在或已过期`
 
 上传成功的文件还要满足本技能自己的素材限制（参考图片单个不超过 10MB、参考视频单个不超过 50MB 且总时长不超过 15 秒等），详见上面的参数映射规则。
 
